@@ -67,12 +67,14 @@ npm start         # jalankan server, sekaligus menyajikan client/dist
 
 Buka **http://localhost:4000**.
 
-## Fitur fase 1
+## Fitur
 
 - Katalog produk dengan pencarian & filter kategori
 - Detail produk + grafik riwayat harga
 - Daftar & profil kios, rating, dan ulasan
 - Daftar pasar + denah interaktif (pin koordinat persentase)
+- **Autentikasi JWT** (login 3 role, `/api/auth/me`, sesi 7 hari)
+- Halaman akun dengan info user & logout
 - PWA: installable, offline fallback, cache gambar & API
 - Placeholder gambar otomatis (merah-putih) jika file belum tersedia
 
@@ -82,9 +84,9 @@ Lihat [`server/README.md`](server/README.md).
 
 ## Fase berikutnya
 
-- Autentikasi JWT (3 role: pembeli, pedagang, admin pasar)
-- Keranjang & checkout multi-lapak
-- Dashboard pedagang (harga/stok, pesanan) & admin (kios, verifikasi)
+- Keranjang & checkout multi-lapak (khusus pembeli)
+- Dashboard pedagang (harga/stok, pesanan)
+- Dashboard admin pasar (kios, koordinat denah, verifikasi transaksi)
 
 ## Akun contoh (seed)
 

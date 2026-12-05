@@ -19,7 +19,13 @@ npm run preview
 | `/kios` | Daftar kios |
 | `/kios/:id` | Profil kios, produk, rating, ulasan |
 | `/produk/:id` | Detail produk + grafik riwayat harga |
-| `/masuk` | Placeholder autentikasi (fase 2) |
+| `/masuk` | Login JWT / halaman akun (info user + logout) |
+
+## Autentikasi
+
+Token JWT disimpan di `localStorage` (`pasarkita_token`) dan otomatis dikirim
+sebagai header `Authorization: Bearer <token>` oleh `lib/api.ts`.
+`AuthProvider` memvalidasi sesi lewat `/api/auth/me` saat aplikasi dibuka.
 
 ## PWA
 

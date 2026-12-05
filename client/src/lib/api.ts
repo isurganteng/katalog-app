@@ -1,4 +1,6 @@
 const API_BASE = import.meta.env.VITE_API_BASE ?? "";
+const TOKEN_KEY = "pasarkita_token";
+const USER_KEY = "pasarkita_user";
 
 export class ApiError extends Error {
   status: number;
@@ -8,14 +10,45 @@ export class ApiError extends Error {
   }
 }
 
-export async function apiGet<T>(
+export function getToken(): string | null {
+  return localStorage.getItem(TOKEN_KEY);
+}
+
+export function setToken(token: string | null) {
+  if (token) localStorage.setItem(TOKEN_KEY, token);
+  else localStorage.removeItem(TOKEN_KEY);
+}
+
+export function setStoredUser(user: unknown | null) {
+  if (user) localStorage.setItem(USER_KEY, JSON.stringify(user));
+  else localStorage.removeItem(USER_KEY);
+}
+
+export function getStoredUser<T>(): T | null {
+  const raw = localStorage.getItem(USER_KEY);
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    return null;
+  }
+}
+
+async function request<T>(
   path: string,
-  signal?: AbortSignal,
+  options: RequestInit = {},
 ): Promise<T> {
+  const token = getToken();
   const res = await fetch(`${API_BASE}${path}`, {
-    signal,
-    headers: { Accept: "application/json" },
+    ...options,
+    headers: {
+      Accept: "application/json",
+      ...(options.body ? { "Content-Type": "application/json" } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...options.headers,
+    },
   });
+
   if (!res.ok) {
     let message = `Gagal memuat data (${res.status})`;
     try {
@@ -26,8 +59,20 @@ export async function apiGet<T>(
     }
     throw new ApiError(message, res.status);
   }
+
   const body = (await res.json()) as { data: T };
   return body.data;
+}
+
+export function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> {
+  return request<T>(path, { method: "GET", signal });
+}
+
+export function apiPost<T>(path: string, payload: unknown): Promise<T> {
+  return request<T>(path, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
 }
 
 export function imageUrl(file: string | null | undefined): string {

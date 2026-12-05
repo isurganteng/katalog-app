@@ -6,6 +6,7 @@ import fs from "node:fs";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 
+import authRouter from "./routes/auth.js";
 import produkRouter from "./routes/produk.js";
 import kategoriRouter from "./routes/kategori.js";
 import pasarRouter from "./routes/pasar.js";
@@ -91,6 +92,7 @@ app.get("/api/health", (_req, res) => {
   res.json({ status: "ok", time: new Date().toISOString() });
 });
 
+app.use("/api/auth", authRouter);
 app.use("/api/produk", produkRouter);
 app.use("/api/kategori", kategoriRouter);
 app.use("/api/pasar", pasarRouter);

@@ -38,12 +38,12 @@ INSERT INTO `pedagang` (`id_pedagang`, `id_pasar`, `id_denah`, `nama_toko`, `nam
 
 -- 4. Data Users (password dummy bcrypt untuk teks "password123")
 INSERT INTO `users` (`id_user`, `id_pedagang`, `nama_lengkap`, `username`, `password`, `no_hp`, `alamat_pengiriman`, `role`) VALUES
-(1, NULL, 'Administrator Pasar', 'admin_pasar', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', '628110000001', 'Kantor Pengelola Pasar Lt. 2', 'admin_pasar'),
-(2, 1, 'Siti Aminah (Bu Ani)', 'kios_buani', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', '6281234567801', 'Blok A No. 04 Pasar Cik Puan', 'pedagang'),
-(3, 2, 'Budi Santoso', 'kios_pakbudi', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', '6281234567802', 'Blok B No. 12 Pasar Cik Puan', 'pedagang'),
-(4, 3, 'Hendra Wijaya', 'kios_sembako', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', '6281234567803', 'Blok C No. 01 Pasar Cik Puan', 'pedagang'),
-(5, NULL, 'Andi Pratama', 'andi_pembeli', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', '6285277889900', 'Jl. Sudirman Gg. Melati No. 15, Pekanbaru', 'pembeli'),
-(6, NULL, 'Dewi Lestari', 'dewi_lestari', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', '6285211223344', 'Perum. Griya Indah Blok C2, Pekanbaru', 'pembeli');
+(1, NULL, 'Administrator Pasar', 'admin_pasar', '$2b$10$wRR/H9g9HLWypln0KNbtjetT8jCTib6yHGRc8BDLO4tB75n06Q7d.', '628110000001', 'Kantor Pengelola Pasar Lt. 2', 'admin_pasar'),
+(2, 1, 'Siti Aminah (Bu Ani)', 'kios_buani', '$2b$10$wRR/H9g9HLWypln0KNbtjetT8jCTib6yHGRc8BDLO4tB75n06Q7d.', '6281234567801', 'Blok A No. 04 Pasar Cik Puan', 'pedagang'),
+(3, 2, 'Budi Santoso', 'kios_pakbudi', '$2b$10$wRR/H9g9HLWypln0KNbtjetT8jCTib6yHGRc8BDLO4tB75n06Q7d.', '6281234567802', 'Blok B No. 12 Pasar Cik Puan', 'pedagang'),
+(4, 3, 'Hendra Wijaya', 'kios_sembako', '$2b$10$wRR/H9g9HLWypln0KNbtjetT8jCTib6yHGRc8BDLO4tB75n06Q7d.', '6281234567803', 'Blok C No. 01 Pasar Cik Puan', 'pedagang'),
+(5, NULL, 'Andi Pratama', 'andi_pembeli', '$2b$10$wRR/H9g9HLWypln0KNbtjetT8jCTib6yHGRc8BDLO4tB75n06Q7d.', '6285277889900', 'Jl. Sudirman Gg. Melati No. 15, Pekanbaru', 'pembeli'),
+(6, NULL, 'Dewi Lestari', 'dewi_lestari', '$2b$10$wRR/H9g9HLWypln0KNbtjetT8jCTib6yHGRc8BDLO4tB75n06Q7d.', '6285211223344', 'Perum. Griya Indah Blok C2, Pekanbaru', 'pembeli');
 
 -- 5. Data Kategori Produk
 INSERT INTO `kategori_produk` (`id_kategori`, `nama_kategori`, `ikon_kategori`) VALUES
