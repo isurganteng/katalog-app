@@ -84,9 +84,11 @@ Lihat [`server/README.md`](server/README.md).
 
 ## Fase berikutnya
 
-- Keranjang & checkout multi-lapak (khusus pembeli)
-- Dashboard pedagang (harga/stok, pesanan)
-- Dashboard admin pasar (kios, koordinat denah, verifikasi transaksi)
+- Dashboard pedagang (kelola harga/stok, lihat pesanan)
+- Dashboard admin pasar (kelola kios, koordinat denah, verifikasi transaksi)
+
+> Keranjang & checkout multi-lapak belum termasuk roadmap saat ini. Database
+> masih menyimpan tabel terkait untuk kebutuhan pengembangan nanti.
 
 ## Akun contoh (seed)
 
