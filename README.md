@@ -75,6 +75,8 @@ Buka **http://localhost:4000**.
 - Daftar pasar + denah interaktif (pin koordinat persentase)
 - **Autentikasi JWT** (login 3 role, `/api/auth/me`, sesi 7 hari)
 - Halaman akun dengan info user & logout
+- **Dashboard pedagang**: kelola harga & stok produk, lihat pesanan masuk,
+  ringkasan pendapatan, chat pembeli via WhatsApp
 - PWA: installable, offline fallback, cache gambar & API
 - Placeholder gambar otomatis (merah-putih) jika file belum tersedia
 
@@ -84,7 +86,6 @@ Lihat [`server/README.md`](server/README.md).
 
 ## Fase berikutnya
 
-- Dashboard pedagang (kelola harga/stok, lihat pesanan)
 - Dashboard admin pasar (kelola kios, koordinat denah, verifikasi transaksi)
 
 > Keranjang & checkout multi-lapak belum termasuk roadmap saat ini. Database

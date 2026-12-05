@@ -1,5 +1,6 @@
 import { Router } from "express";
-import { query } from "../db.js";
+import { pool, query } from "../db.js";
+import { authRequired, roleRequired } from "../middleware/auth.js";
 
 const router = Router();
 
@@ -80,5 +81,60 @@ router.get("/:id/riwayat-harga", async (req, res, next) => {
     next(err);
   }
 });
+
+// PUT /api/produk/:id/harga  (Pedagang pemilik kios)
+router.put(
+  "/:id/harga",
+  authRequired,
+  roleRequired("pedagang"),
+  async (req, res, next) => {
+    const conn = await pool.getConnection();
+    try {
+      const idPedagang = req.auth.id_pedagang;
+      if (!idPedagang) {
+        return res.status(403).json({ message: "Akun belum terhubung ke kios" });
+      }
+
+      const harga = Number(req.body?.harga);
+      const stok = Number(req.body?.stok_angka);
+
+      if (!Number.isInteger(harga) || harga < 0) {
+        return res.status(400).json({ message: "Harga harus bilangan bulat >= 0" });
+      }
+      if (!Number.isInteger(stok) || stok < 0) {
+        return res.status(400).json({ message: "Stok harus bilangan bulat >= 0" });
+      }
+
+      const status = stok > 0 ? "Tersedia" : "Habis";
+
+      const [result] = await conn.execute(
+        `UPDATE produk
+         SET harga = ?, stok_angka = ?, status_stok = ?
+         WHERE id_produk = ? AND id_pedagang = ?`,
+        [harga, stok, status, req.params.id, idPedagang],
+      );
+
+      if (result.affectedRows === 0) {
+        return res
+          .status(404)
+          .json({ message: "Produk tidak ditemukan atau bukan milik kios ini" });
+      }
+
+      const [rows] = await conn.execute(
+        `SELECT p.id_produk, p.nama_produk, p.harga, p.satuan, p.stok_angka,
+                p.status_stok, p.foto_produk, p.id_kategori, k.nama_kategori
+         FROM produk p JOIN kategori_produk k ON k.id_kategori = p.id_kategori
+         WHERE p.id_produk = ?`,
+        [req.params.id],
+      );
+
+      res.json({ data: rows[0], message: "Harga & stok berhasil diperbarui" });
+    } catch (err) {
+      next(err);
+    } finally {
+      conn.release();
+    }
+  },
+);
 
 export default router;

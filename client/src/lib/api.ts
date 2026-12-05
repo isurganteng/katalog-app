@@ -75,6 +75,13 @@ export function apiPost<T>(path: string, payload: unknown): Promise<T> {
   });
 }
 
+export function apiPut<T>(path: string, payload: unknown): Promise<T> {
+  return request<T>(path, {
+    method: "PUT",
+    body: JSON.stringify(payload),
+  });
+}
+
 export function imageUrl(file: string | null | undefined): string {
   if (!file) return "/uploads/placeholder.jpg";
   if (/^https?:\/\//i.test(file)) return file;

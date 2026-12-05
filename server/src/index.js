@@ -11,6 +11,7 @@ import produkRouter from "./routes/produk.js";
 import kategoriRouter from "./routes/kategori.js";
 import pasarRouter from "./routes/pasar.js";
 import kiosRouter from "./routes/kios.js";
+import pedagangRouter from "./routes/pedagang.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..", "..");
@@ -97,6 +98,7 @@ app.use("/api/produk", produkRouter);
 app.use("/api/kategori", kategoriRouter);
 app.use("/api/pasar", pasarRouter);
 app.use("/api/kios", kiosRouter);
+app.use("/api/pedagang", pedagangRouter);
 
 // Serve build frontend jika ada (mode produksi)
 if (fs.existsSync(clientDist)) {

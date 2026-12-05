@@ -26,6 +26,10 @@ npm run dev              # http://localhost:4000
 | GET | `/api/pasar/:id/denah` | Publik | Denah + titik koordinat kios (%) |
 | GET | `/api/kios` | Publik | Daftar kios |
 | GET | `/api/kios/:id_pedagang` | Publik | Profil kios, rating, ulasan |
+| PUT | `/api/produk/:id/harga` | Pedagang | Ubah harga & stok (trigger mencatat riwayat) |
+| GET | `/api/pedagang/ringkasan` | Pedagang | Statistik kios (produk, habis, pesanan, pendapatan) |
+| GET | `/api/pedagang/produk` | Pedagang | Produk milik kios yang login |
+| GET | `/api/pedagang/pesanan` | Pedagang | Item pesanan masuk untuk kios |
 
 ## Autentikasi JWT
 

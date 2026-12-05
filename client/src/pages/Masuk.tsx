@@ -77,6 +77,21 @@ function AccountView() {
           </p>
         </div>
 
+        {user.role === "pedagang" && (
+          <Link
+            to="/pedagang"
+            className="flex items-center justify-between rounded-2xl bg-gradient-to-br from-brand-600 to-brand-700 p-4 text-white shadow-card"
+          >
+            <span>
+              <span className="block text-sm font-bold">Dashboard Kios</span>
+              <span className="block text-[11px] text-white/80">
+                Kelola harga, stok, dan pesanan masuk
+              </span>
+            </span>
+            <ChevronRight size={18} className="text-white/80" />
+          </Link>
+        )}
+
         <Link
           to="/"
           className="flex items-center justify-between rounded-2xl border border-neutral-100 bg-white p-4 shadow-soft"

@@ -20,6 +20,10 @@ npm run preview
 | `/kios/:id` | Profil kios, produk, rating, ulasan |
 | `/produk/:id` | Detail produk + grafik riwayat harga |
 | `/masuk` | Login JWT / halaman akun (info user + logout) |
+| `/pedagang` | Dashboard pedagang: statistik, kelola harga/stok, pesanan |
+
+Halaman `/pedagang` dijaga `RequireRole` — hanya akun dengan role `pedagang`
+yang bisa mengakses.
 
 ## Autentikasi
 
